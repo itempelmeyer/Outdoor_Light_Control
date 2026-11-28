@@ -614,6 +614,7 @@ namespace WebServerApp
     void process()
     {
         server.handleClient();
+        MDNS.update();
 
         processTimeSync();
 
@@ -624,6 +625,7 @@ namespace WebServerApp
             );
 
             connectWifi();
+            configureMdns();
 
             lastNtpRetryMs = 0;
             ntpSyncAnnounced = false;

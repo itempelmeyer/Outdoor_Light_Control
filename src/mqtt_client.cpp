@@ -1,5 +1,6 @@
 #include "mqtt_client.h"
 
+#include "config.h"
 #include "rf_state.h"
 #include "secrets.h"
 #include "tx_transmitter.h"
@@ -94,8 +95,8 @@ namespace
     {
         Serial.printf(
             "Connecting to MQTT broker %s:%d...\n",
-            MQTT_HOST,
-            MQTT_PORT
+            Config::MQTT_BROKER_HOST,
+            Config::MQTT_BROKER_PORT
         );
 
         bool connected =
@@ -150,8 +151,8 @@ namespace MqttClient
     void begin()
     {
         mqttClient.setServer(
-            MQTT_HOST,
-            MQTT_PORT
+            Config::MQTT_BROKER_HOST,
+            Config::MQTT_BROKER_PORT
         );
 
         mqttClient.setCallback(
