@@ -32,6 +32,8 @@ Assistant through MQTT.
 
 ## Secrets and configuration
 
+- For a fresh checkout, copy `include/secrets.example.h` to `include/secrets.h`
+  and replace the placeholders with your Wi-Fi and MQTT credentials.
 - `include/secrets.h` is intentionally gitignored. It contains `WIFI_SSID`,
   `WIFI_PASSWORD`, `MQTT_USERNAME`, and `MQTT_PASSWORD`. Legacy MQTT host and
   port definitions there are ignored by the current firmware.
