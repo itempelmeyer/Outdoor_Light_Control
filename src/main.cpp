@@ -4,6 +4,7 @@
 #include "web_server.h"
 #include "tx_transmitter.h"
 #include "mqtt_client.h"
+#include "version.h"
 
 void handleSerialDiagnostics()
 {
@@ -36,8 +37,10 @@ void setup()
         "============================"
     );
     Serial.println(
-        "  433 MHz Signal Receiver"
+        FIRMWARE_NAME
     );
+    Serial.print("Version: ");
+    Serial.println(FIRMWARE_VERSION);
     Serial.println(
         "============================"
     );

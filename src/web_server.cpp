@@ -8,15 +8,18 @@
 #include <Arduino.h>
 #include <ESP8266WiFi.h>
 #include <ESP8266WebServer.h>
+#include <ESP8266HTTPUpdateServer.h>
 #include <ESP8266mDNS.h>
 #include <time.h>
 #include "rf_state.h"
+#include "version.h"
 
 
 
 namespace
 {
     ESP8266WebServer server(80);
+    ESP8266HTTPUpdateServer httpUpdater;
 
     uint32_t lastNtpRetryMs = 0;
     bool ntpSyncAnnounced = false;
@@ -196,6 +199,10 @@ namespace
 
         json += "\"hostname\":\"";
         json += Config::HOSTNAME;
+        json += "\",";
+
+        json += "\"firmware_version\":\"";
+        json += FIRMWARE_VERSION;
         json += "\",";
 
         json += "\"time\":\"";
@@ -486,6 +493,19 @@ namespace
 
     void configureHttpServer()
     {
+#if defined(OTA_USERNAME) && defined(OTA_PASSWORD)
+        httpUpdater.setup(
+            &server,
+            "/update",
+            OTA_USERNAME,
+            OTA_PASSWORD
+        );
+#else
+        Serial.println(
+            "OTA disabled: configure OTA_USERNAME and OTA_PASSWORD in secrets.h."
+        );
+#endif
+
         server.on(
             "/",
             HTTP_GET,

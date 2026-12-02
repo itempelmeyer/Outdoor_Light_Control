@@ -74,6 +74,7 @@ namespace Config
 
     constexpr char MQTT_BROKER_HOST[] = "homeassistant.local";
     constexpr uint16_t MQTT_BROKER_PORT = 1883;
+    constexpr char MQTT_DISCOVERY_PREFIX[] = "homeassistant";
 
     constexpr char TZ_INFO[] =
         "CST6CDT,M3.2.0/2,M11.1.0/2";

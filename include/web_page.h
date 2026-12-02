@@ -12,7 +12,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
     content="width=device-width, initial-scale=1.0"
 >
 
-<title>433 MHz Signal Monitor</title>
+<title>Outdoor Light Control</title>
 
 <style>
 
@@ -75,9 +75,18 @@ th {
 
 <body>
 
-<h1>433 MHz Signal Monitor</h1>
+<h1>Outdoor Light Control</h1>
 
 <div class="panel status-grid">
+
+    <div>
+        Firmware:
+        <span id="firmware-version">---</span>
+    </div>
+
+    <div>
+        <a href="/update">Update firmware</a>
+    </div>
 
     <div>
         Time:
@@ -190,6 +199,9 @@ async function refresh()
 
         const data =
             await response.json();
+
+        document.getElementById('firmware-version')
+            .textContent = data.firmware_version;
 
         document.getElementById('time')
             .textContent = data.time;

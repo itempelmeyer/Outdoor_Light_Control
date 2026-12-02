@@ -18,6 +18,11 @@ Assistant through MQTT.
 - Build: `pio run -e nodemcuv2`
 - Upload: `pio run -e nodemcuv2 -t upload --upload-port <COM_PORT>`
 - Serial monitor: `pio device monitor -b 115200 -p <COM_PORT>`
+- OTA update: open `http://outdoorlightcontrol.local/update`, authenticate
+  using `OTA_USERNAME` and `OTA_PASSWORD` from `include/secrets.h`, then upload
+  `.pio/build/nodemcuv2/firmware.bin`. The ESP8266 updater validates the image
+  format and available flash space before accepting an update. The current
+  firmware version is defined in `include/version.h` and shown on the web page.
 
 ## Network identity
 
@@ -29,14 +34,20 @@ Assistant through MQTT.
 - The MQTT broker is addressed as `homeassistant.local` by default. Local
   hostname resolution depends on mDNS working on the relevant network segment;
   do not replace it with a DHCP IPv4 address unless explicitly troubleshooting.
+- Enable MQTT discovery in Home Assistant with the `homeassistant` prefix.
+  Controller diagnostics (free heap, CPU frequency, IPv4, DNS, device DNS name,
+  uptime, firmware version, and UTC last-stats-update timestamp) are published
+  to `outdoor-light-control/diagnostics` every 30 seconds; the ESP8266 does not
+  expose a supported internal-temperature reading.
 
 ## Secrets and configuration
 
 - For a fresh checkout, copy `include/secrets.example.h` to `include/secrets.h`
-  and replace the placeholders with your Wi-Fi and MQTT credentials.
+  and replace the placeholders with your Wi-Fi, MQTT, and OTA credentials.
 - `include/secrets.h` is intentionally gitignored. It contains `WIFI_SSID`,
-  `WIFI_PASSWORD`, `MQTT_USERNAME`, and `MQTT_PASSWORD`. Legacy MQTT host and
-  port definitions there are ignored by the current firmware.
+  `WIFI_PASSWORD`, `MQTT_USERNAME`, `MQTT_PASSWORD`, `OTA_USERNAME`, and
+  `OTA_PASSWORD`. Legacy MQTT host and port definitions there are ignored by
+  the current firmware.
 - Non-secret, project-wide settings such as hostnames, MQTT port, RF timing,
   and pin mappings belong in `include/config.h`.
 - Never print, commit, or copy secret values into logs, documentation, tests,
@@ -55,6 +66,9 @@ Assistant through MQTT.
 
 - Preserve the non-blocking main loop: web, RF receive, MQTT, and mDNS all need
   frequent processing.
+- OTA uses HTTP Basic authentication, but HTTP does not encrypt credentials.
+  Only use it on a trusted network. The updater validates ESP8266 firmware
+  images, but does not cryptographically verify project identity or signatures.
 - Keep MQTT topics and retained state compatible with the existing Home
   Assistant configuration unless a migration is requested.
 - After networking changes, build first, upload to the detected CP210x port,
